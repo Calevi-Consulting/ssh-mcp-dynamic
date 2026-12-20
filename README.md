@@ -43,7 +43,7 @@ claude mcp add ssh-mcp -s user \
 
 Verify with `claude mcp list`, or `/mcp` inside a session. Remove with `claude mcp remove ssh-mcp`.
 
-To pin an exact version use `npx -y @calevi/ssh-mcp-dynamic@1.1.2`. To run straight from GitHub instead (a tagged release, or `main` without the `#tag`), use `npx -y github:Calevi-Consulting/ssh-mcp-dynamic#v1.1.2`; `npx` then clones and builds it via the `prepare` script. For a local checkout see [Development](#development).
+To pin an exact version use `npx -y @calevi/ssh-mcp-dynamic@2.0.0`. To run straight from GitHub instead (a tagged release, or `main` without the `#tag`), use `npx -y github:Calevi-Consulting/ssh-mcp-dynamic#v2.0.0`; `npx` then clones and builds it via the `prepare` script. For a local checkout see [Development](#development).
 
 ### Claude Desktop
 
