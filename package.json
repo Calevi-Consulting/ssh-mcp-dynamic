@@ -12,7 +12,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "keywords": [
     "mcp",
@@ -41,12 +41,12 @@
     "test": "npm run build:test && node scripts/run-tests.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
-    "ssh2": "^1.16.0"
+    "@modelcontextprotocol/server": "^2.6.0",
+    "ssh2": "^2.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.20.8",
     "@types/ssh2": "^1.15.0",
-    "typescript": "^5.0.0"
+    "typescript": "^7.1.2"
   }
 }
