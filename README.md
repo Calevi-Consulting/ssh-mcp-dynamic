@@ -17,7 +17,7 @@ Authentication is key-based only (PEM private keys). No passwords are handled or
 
 ## Quick start
 
-You need Node.js 18+ on the machine that runs your MCP client, and SSH access to the target hosts with a private key. The server is published on npm as [`@calevi/ssh-mcp-dynamic`](https://www.npmjs.com/package/@calevi/ssh-mcp-dynamic); `npx` downloads and runs it on demand, so there is nothing to clone or build.
+You need Node.js 22+ on the machine that runs your MCP client, and SSH access to the target hosts with a private key. The server is published on npm as [`@calevi/ssh-mcp-dynamic`](https://www.npmjs.com/package/@calevi/ssh-mcp-dynamic); `npx` downloads and runs it on demand, so there is nothing to clone or build. Node.js 18 and 20 are supported up to 1.1.2: pin `@calevi/ssh-mcp-dynamic@1.1.2` on those runtimes.
 
 ### Claude Code (CLI)
 
@@ -43,7 +43,7 @@ claude mcp add ssh-mcp -s user \
 
 Verify with `claude mcp list`, or `/mcp` inside a session. Remove with `claude mcp remove ssh-mcp`.
 
-To pin an exact version use `npx -y @calevi/ssh-mcp-dynamic@1.1.2`. To run straight from GitHub instead (a tagged release, or `main` without the `#tag`), use `npx -y github:Calevi-Consulting/ssh-mcp-dynamic#v1.1.2`; `npx` then clones and builds it via the `prepare` script. For a local checkout see [Development](#development).
+To pin an exact version use `npx -y @calevi/ssh-mcp-dynamic@2.0.0`. To run straight from GitHub instead (a tagged release, or `main` without the `#tag`), use `npx -y github:Calevi-Consulting/ssh-mcp-dynamic#v2.0.0`; `npx` then clones and builds it via the `prepare` script. For a local checkout see [Development](#development).
 
 ### Claude Desktop
 
@@ -229,7 +229,7 @@ For Claude Desktop, use `"command": "node"` with `"args": ["/absolute/path/to/ss
 npm test
 ```
 
-Tests use Node's built-in test runner and an in-process SSH server from the `ssh2` package with generated ed25519 keys, so the host key, allowlist and audit paths are exercised over a real SSH handshake with no external dependencies. The same suite runs in CI on Node 18, 20, 22 and 24 for every pull request, together with a stdio smoke test of the built server and `npm audit`.
+Tests use Node's built-in test runner and an in-process SSH server from the `ssh2` package with generated ed25519 keys, so the host key, allowlist and audit paths are exercised over a real SSH handshake with no external dependencies. A stdio test starts the compiled server as a child process and checks `initialize`, `tools/list` and `tools/call` responses as an MCP client sees them. The same suite runs in CI on Node 22, 24 and 26 for every pull request, together with a stdio smoke test of the built server and `npm audit`.
 
 ### Releasing
 

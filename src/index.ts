@@ -1,10 +1,6 @@
 #!/usr/bin/env node
-import { Server } from "@modelcontextprotocol/sdk/server/index.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import {
-  CallToolRequestSchema,
-  ListToolsRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js";
+import { Server } from "@modelcontextprotocol/server";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { loadConfig, readPackageVersion } from "./config";
 import { runTool, toolDefinitions } from "./tools";
 
@@ -17,11 +13,11 @@ const server = new Server(
   { capabilities: { tools: {} } }
 );
 
-server.setRequestHandler(ListToolsRequestSchema, async () => ({
+server.setRequestHandler("tools/list", async () => ({
   tools: toolDefinitions(config),
 }));
 
-server.setRequestHandler(CallToolRequestSchema, async (request) =>
+server.setRequestHandler("tools/call", async (request) =>
   runTool(request.params.name, request.params.arguments, config)
 );
 

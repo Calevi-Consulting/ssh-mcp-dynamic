@@ -1,5 +1,5 @@
 import * as fs from "fs";
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { Tool } from "@modelcontextprotocol/server";
 import { Config, resolveKey } from "./config";
 import { isHostAllowed } from "./policy";
 import { createHostVerification, HostVerification } from "./knownHosts";

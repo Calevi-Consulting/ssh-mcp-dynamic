@@ -91,8 +91,9 @@ throwaway keys and redact host and key material before pasting output anywhere.
 
 ## Environment
 
-- **Node.js**: `>=18` per `package.json` engines. CI builds and tests on 18, 20, 22, and 24 —
-  a change that requires a newer Node than 18 is a breaking change and needs an engines bump.
+- **Node.js**: `>=22` per `package.json` engines (since 2.0.0; 1.1.x supported 18+). CI builds
+  and tests on 22, 24, and 26 — a change that requires a newer Node than 22 is a breaking change
+  and needs an engines bump. `@types/node` tracks the engines minimum, not the latest major.
 - **Build**: `npm run build` (tsc → `dist/`). `prepare` runs the build, so it also runs on install.
 - **Test**: `npm test` (compiles via `tsconfig.test.json`, then `node scripts/run-tests.js`).
 - **CI** (`.github/workflows/ci.yml`): build + test matrix, a stdio smoke test asserting the
