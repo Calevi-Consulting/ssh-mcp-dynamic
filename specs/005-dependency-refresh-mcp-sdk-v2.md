@@ -2,7 +2,7 @@
 
 > **Note**: This work has no associated issue tracker ticket. Consider creating one for traceability.
 
-## Status: INCOMPLETE
+## Status: COMPLETE
 
 ## Context
 
@@ -46,7 +46,7 @@ Node 18 reached end of life on 2025-04-30 and Node 20 on 2026-04-30. Supported l
 - [x] AC6. `package.json` engines is `>=22`; `ci.yml` matrix is `[22, 24, 26]`; README and `.claude/CLAUDE.md` state the same.
 - [x] AC7. Both workflows use `actions/checkout@v7` and `actions/setup-node@v7`, and both YAML files parse.
 - [x] AC8. `package.json` and lockfile report 2.0.0; README references `@calevi/ssh-mcp-dynamic@2.0.0` and `#v2.0.0`.
-- [ ] AC9. CI is green on this spec's pull request.
+- [x] AC9. CI is green on this spec's pull request.
 
 ## Risks & Assumptions
 

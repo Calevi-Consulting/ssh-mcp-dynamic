@@ -2,7 +2,7 @@
 **Date**: 2026-12-20 16:00
 **Commit**: pre-commit (branch chore/update-dependencies)
 **Spec**: specs/005-dependency-refresh-mcp-sdk-v2.md
-**Status**: PASSED (AC9 verified by the PR's CI run before merge)
+**Status**: PASSED (AC9: CI green on PR #6, run 50667095079: Node 22, 24, 26 and dependency audit)
 
 ### Phase 3: Tests
 - Test suite: `npm test` after a clean `npm ci` (install scripts enabled, as in CI), Node 22.23.2
@@ -39,5 +39,5 @@
 - Status: PASSED
 
 ### Overall
-- All gates passed: YES (AC9 pending the PR CI run)
+- All gates passed: YES
 - Notes: release notes for v2.0.0 must state the Node 22 minimum and the 1.1.2 pin for older runtimes
